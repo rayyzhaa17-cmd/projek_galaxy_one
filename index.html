@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxy with Zoom Effect</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+        "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.152.2/examples/jsm/controls/OrbitControls.js",
+        "three/examples/jsm/loaders/FontLoader.js": "https://unpkg.com/three@0.152.2/examples/jsm/loaders/FontLoader.js",
+        "three/examples/jsm/geometries/TextGeometry.js": "https://unpkg.com/three@0.152.2/examples/jsm/geometries/TextGeometry.js"
+      }
+    }
+  </script>
+  <style>
+    #player {
+      display: none;
+    }
+    #musicButton {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      background-color: #ffffff10;
+      color: white;
+      border: 1px solid white;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 9999;
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+    }
+    #musicButton:hover {
+      background-color: #ffffff30;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container"></div>
+
+  <div id="landscape-warning">
+    <div class="warning-content">
+      <div class="rotate-icon"></div>
+      <h1>Stellar Bloom</h1>
+      <h1>Tinh Cầu</h1>
+      <div class="stars-bg"></div>
+    </div>
+  </div>
+
+  <div id="dark-overlay"></div>
+  <div id="info"></div>
+<h1 style="position: fixed; bottom: 10px; right: 10px; font-size: 18px; font-family: Arial, sans-serif; color: white; background: rgba(0, 0, 0, 0.4); padding: 6px 12px; border-radius: 8px; z-index: 9999;">
+  Create By Leon To Sasyi
+</h1>
+<button id="musicButton" style="position: fixed; top: 20px; right: 20px; z-index: 10000; padding: 10px 20px; background: rgba(255,255,255,0.2); color: white; border: 1px solid white; border-radius: 8px; cursor: pointer;">
+  Mainkan Musik 🎵
+</button>
+
+<audio id="myAudio" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+  Browsermu tidak mendukung tag audio.
+</audio>
+
+<script>
+  const audio = document.getElementById('myAudio');
+  const btn = document.getElementById('musicButton');
+
+  // Atur detik mulai jika ingin (detik 227)
+  audio.currentTime = 60;
+
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      btn.innerText = "Musik Berputar 🎵";
+      // Opsional: sembunyikan tombol setelah diklik
+      // btn.style.display = 'none'; 
+    } else {
+      audio.pause();
+      btn.innerText = "Mainkan Musik 🎵";
+    }
+  });
+</script>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
